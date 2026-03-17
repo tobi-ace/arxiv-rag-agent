@@ -1,0 +1,29 @@
+artifacts/
+
+# env and secrets
+.env
+venv/
+.venv/
+
+# python
+__pycache__/
+*.pyc
+
+# vector store
+chroma_db/
+chroma_store/
+
+# downloaded papers
+papers/
+
+# local testing scripts
+testing/
+
+# os
+.DS_Store
+
+# vscode
+.vscode/
+.github/instructions/
+
+
