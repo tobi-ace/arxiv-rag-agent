@@ -1,6 +1,13 @@
+import re
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from src.config import CHUNK_OVERLAP, CHUNK_SIZE
+
+
+def _strip_surrogates(text: str) -> str:
+    """Remove lone surrogate characters that can't be encoded as valid UTF-8."""
+    return re.sub(r"[\ud800-\udfff]", "", text)
 
 
 def chunk_documents(documents, chunk_size: int = CHUNK_SIZE, chunk_overlap: int = CHUNK_OVERLAP):
@@ -12,5 +19,6 @@ def chunk_documents(documents, chunk_size: int = CHUNK_SIZE, chunk_overlap: int 
         is_separator_regex=False,
     )
     chunks = text_splitter.split_documents(documents)
-    print(f"Split {len(documents)} documents into {len(chunks)} chunks")
+    for chunk in chunks:
+        chunk.page_content = _strip_surrogates(chunk.page_content)
     return chunks

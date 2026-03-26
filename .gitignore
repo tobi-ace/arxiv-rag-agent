@@ -15,6 +15,7 @@ chroma_store/
 
 # downloaded papers
 papers/
+paper_metadata/
 
 # local testing scripts
 testing/

@@ -1,1 +1,1 @@
-"""LangChain RAG Agent: query LangChain's own migration docs."""
+"""ArXiv RAG Agent: query AI research papers with enhanced retrieval."""
